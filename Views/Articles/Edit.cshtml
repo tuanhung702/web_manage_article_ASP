@@ -1,0 +1,44 @@
+@model QLBaiViet.Models.Article
+
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">
+        <i class="bi bi-plus-square"></i> Sửa Bài Viết
+    </h2>
+
+    <form method="post" class="w-75 mx-auto shadow p-4 rounded bg-light">
+        <!-- Tiêu đề -->
+        <div class="form-group mb-3">
+            <label for="Title" class="form-label">Tiêu đề</label>
+            <input type="text" id="Title" name="Title" class="form-control" value="@Model.Title" required />
+        </div>
+
+        <!-- Tóm tắt -->
+        <div class="form-group mb-3">
+            <label for="Summary" class="form-label">Tóm tắt</label>
+            <textarea id="Summary" name="Summary" class="form-control" rows="3">@Model.Summary</textarea>
+        </div>
+
+        <!-- Nội dung -->
+        <div class="form-group mb-3">
+            <label for="Content" class="form-label">Nội dung</label>
+            <textarea id="Content" name="Content" class="form-control" rows="5">@Model.Content</textarea>
+        </div>
+
+        <!-- Chủ đề -->
+        <div class="form-group mb-4">
+            <label for="Topic" class="form-label">Chủ đề</label>
+            <input type="text" id="Topic" name="Topic" class="form-control" value="@Model.Topic" />
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between">
+            <a href="/Articles/Manage" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-save"></i> Lưu
+            </button>
+        </div>
+    </form>
+</div>

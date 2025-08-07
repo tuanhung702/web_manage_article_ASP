@@ -1,0 +1,95 @@
+﻿@model QLBaiViet.Models.User
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Chỉnh sửa thông tin người dùng</h2>
+
+    <!-- Thông báo thành công -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show w-50 mx-auto" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
+    <form action="/User/Edit_User" method="post" class="w-50 mx-auto p-4 border rounded shadow bg-light">
+        <!-- Ẩn trường Id -->
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <!-- Họ tên -->
+        <div class="form-group mb-3">
+            <label for="FullName" class="form-label">Họ tên</label>
+            <input type="text" id="FullName" name="FullName"
+                class="form-control @(ViewData["FullNameError"] != null ? "is-invalid" : "")" value="@Model.FullName" />
+            @if (ViewData["FullNameError"] != null)
+            {
+                <div class="invalid-feedback">
+                    <i class="bi bi-exclamation-circle-fill"></i> @ViewData["FullNameError"]
+                </div>
+            }
+        </div>
+
+        <!-- Ngày sinh -->
+        <div class="form-group mb-3">
+            <label for="DateOfBirth" class="form-label">Ngày sinh</label>
+            <input type="date" id="DateOfBirth" name="DateOfBirth"
+                class="form-control @(ViewData["DateOfBirthError"] != null ? "is-invalid" : "")"
+                value="@(Model.DateOfBirth.HasValue ? Model.DateOfBirth.Value.ToString("yyyy-MM-dd") : "")" />
+            @if (ViewData["DateOfBirthError"] != null)
+            {
+                <div class="invalid-feedback">
+                    <i class="bi bi-exclamation-circle-fill"></i> @ViewData["DateOfBirthError"]
+                </div>
+            }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+            <label for="Email" class="form-label">Email</label>
+            <input type="email" id="Email" name="Email"
+                class="form-control @(ViewData["EmailError"] != null ? "is-invalid" : "")" value="@Model.Email" />
+            @if (ViewData["EmailError"] != null)
+            {
+                <div class="invalid-feedback">
+                    <i class="bi bi-exclamation-circle-fill"></i> @ViewData["EmailError"]
+                </div>
+            }
+        </div>
+
+        <!-- Tài khoản (readonly) -->
+        <div class="form-group mb-3">
+            <label for="Username" class="form-label">Tài khoản</label>
+            <input type="text" id="Username" name="Username" class="form-control" value="@Model.Username" readonly />
+        </div>
+
+        <!-- Mật khẩu -->
+        <div class="form-group mb-3">
+            <label for="Password" class="form-label">Mật khẩu</label>
+            <div class="input-group">
+                <input type="password" id="Password" name="Password"
+                    class="form-control @(ViewData["PasswordError"] != null ? "is-invalid" : "")"
+                    value="@Model.Password" />
+            </div>
+            @if (ViewData["PasswordError"] != null)
+            {
+                <div class="invalid-feedback d-block">
+                    <i class="bi bi-exclamation-circle-fill"></i> @ViewData["PasswordError"]
+                </div>
+            }
+        </div>
+
+        <!-- Vai trò (readonly) -->
+        <div class="form-group mb-4">
+            <label for="Role" class="form-label">Vai trò</label>
+            <input type="text" id="Role" name="Role" class="form-control" value="@Model.Role" readonly />
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Cập nhật
+            </button>
+        </div>
+    </form>
+</div>
+

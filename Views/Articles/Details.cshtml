@@ -1,0 +1,37 @@
+@model QLBaiViet.Models.Article
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">
+        <i class="bi bi-file-earmark-text"></i> Chi tiết Bài viết
+    </h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-1">@Model.Title</h4>
+            <small class="d-block">Tác giả: <strong>@Model.User?.FullName</strong></small>
+            <small>Ngày gửi: @Model.SubmissionDate.ToString("dd/MM/yyyy")</small>
+        </div>
+
+        <div class="card-body">
+            <!-- Tóm tắt -->
+            <h5 class="text-secondary"><i class="bi bi-lightbulb"></i> Tóm tắt</h5>
+            <p class="card-text border-start ps-3">@Model.Summary</p>
+
+            <!-- Nội dung -->
+            <h5 class="text-secondary mt-4"><i class="bi bi-journal-text"></i> Nội dung</h5>
+            <p class="card-text border-start ps-3">@Model.Content</p>
+
+            <!-- Chủ đề -->
+            <h5 class="text-secondary mt-4"><i class="bi bi-bookmark"></i> Chủ đề</h5>
+            <p class="card-text">@Model.Topic</p>
+        </div>
+        <div class="card-footer text-end bg-light">
+            <button onclick="history.back()" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Quay lại
+            </button>
+        </div>
+
+
+    </div>
+</div>
+</div>

@@ -1,0 +1,76 @@
+@model List<QLBaiViet.Models.Article>
+@using System.Linq
+<table class="table table-bordered table-hover mt-4">
+    <thead class="table-primary">
+        <tr>
+            <th>STT</th>
+            <th>Tiêu đề</th>
+            <th>Ngày gửi</th>
+            <th>Tác giả</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            int stt = 1;
+            foreach (var article in Model)
+            {
+                <tr>
+                    <td>@stt</td>
+                    <td>@article.Title</td>
+                    <td>@article.SubmissionDate.ToString("yyyy-MM-dd")</td>
+                    <td>@article.User?.FullName</td>
+                    <td>
+                        @if (article.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                        }
+                        else if (article.Status == "Approved")
+                        {
+                            <span class="badge bg-success">Đã duyệt</span>
+                        }
+                        else if (article.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Bị từ chối</span>
+                        }
+                    </td>
+                    <td>
+                        <!-- Nút Xem -->
+                        <a href="/Articles/Details/@article.Id" class="btn btn-info btn-sm">
+                            <i class="bi bi-eye"></i> Xem
+                        </a>
+                        @if (article.Status == "Pending")
+                        {
+                            <!-- Form Phê duyệt và Từ chối -->
+                            <form method="post" action="/Admin/ApproveArticle" style="display:inline;">
+                                <input type="hidden" name="id" value="@article.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="bi bi-check-circle"></i> Phê duyệt
+                                </button>
+                            </form>
+                            <form method="post" action="/Admin/RejectArticle" style="display:inline;">
+                                <input type="hidden" name="id" value="@article.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-x-circle"></i> Từ chối
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted"></span>
+                        }
+                    </td>
+                </tr>
+                stt++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Không có bài viết nào</td>
+            </tr>
+        }
+    </tbody>
+</table>

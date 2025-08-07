@@ -1,0 +1,144 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quản Lý Bài Viết</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-journal-code"></i> Quản Lý Bài Viết
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    @if (HttpContextAccessor?.HttpContext?.Session?.GetString("username") != null)
+                    {
+                        <li class="nav-item me-2">
+                            <span class="text-white fw-bold">
+                                Xin chào, @HttpContextAccessor.HttpContext.Session.GetString("username")
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="/Account/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light">
+                                    <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Login">Đăng nhập</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 bg-light border-end vh-100 p-3">
+                <h5 class="text-primary mb-4">
+                    <i class="bi bi-list-task"></i> Chức năng
+                </h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-3">
+                        <a class="nav-link" href="/Articles/Index">
+                            <i class="bi bi-house-door"></i> Trang chủ
+                        </a>
+                    </li>
+                    <!-- Quản lý bài viết -->
+                    @if (HttpContextAccessor?.HttpContext?.Session?.GetString("role") == "Author")
+                    {
+                        <li class="nav-item mb-3">
+                            <a class="nav-link" href="/Articles/Manage">
+                                <i class="bi bi-file-earmark-text"></i> Quản lý Bài viết của tôi
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item mb-3">
+                            <a class="nav-link" href="/Admin/ManageArticles">
+                                <i class="bi bi-file-earmark-text"></i> Quản lý Bài viết
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Gửi bài báo cáo hoặc Thống kê Báo Cáo -->
+                    @if (HttpContextAccessor?.HttpContext?.Session?.GetString("role") == "Author")
+                    {
+                        <li class="nav-item mb-3">
+                            <a class="nav-link" href="/Articles/Create">
+                                <i class="bi bi-upload"></i> Gửi bài báo cáo
+                            </a>
+                        </li>
+                    }
+                    else if (HttpContextAccessor?.HttpContext?.Session?.GetString("role") == "Admin")
+                    {
+                        <li class="nav-item mb-3">
+                            <a class="nav-link" href="/Admin/Statistics">
+                                <i class="bi bi-bar-chart"></i> Thống kê Báo Cáo
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item mb-3">
+                            <a class="nav-link disabled" href="#">
+                                <i class="bi bi-exclamation-circle"></i> Không có quyền truy cập
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Thông tin Người dùng -->
+                    <li class="nav-item mb-3">
+                        @if (HttpContextAccessor?.HttpContext?.Session?.GetString("userId") != null)
+                        {
+                            <a class="nav-link"
+                                href="/User/Edit_User/@HttpContextAccessor.HttpContext.Session.GetString("userId")">
+                                <i class="bi bi-people"></i> Thông tin Người dùng
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="nav-link disabled" href="#">
+                                <i class="bi bi-people"></i> Thông tin Người dùng
+                            </a>
+                        }
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main content -->
+            <div class="col-md-9">
+                <main role="main" class="p-4">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center bg-light py-3 mt-4 border-top">
+        <small>© 2025 - Hệ thống Quản lý Bài viết Khoa học</small>
+    </footer>
+</body>
+
+</html>

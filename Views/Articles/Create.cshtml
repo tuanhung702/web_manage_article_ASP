@@ -1,0 +1,55 @@
+@model QLBaiViet.Models.Article
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">
+        <i class="bi bi-send-check"></i> Gửi Báo Cáo
+    </h2>
+
+    <!-- Form gửi bài viết -->
+    <form action="/Articles/Create" method="post" class="w-75 mx-auto p-4 border rounded shadow bg-light">
+        <!-- Tiêu đề -->
+        <div class="form-group mb-3">
+            <label for="Title" class="form-label">
+                <i class="bi bi-card-heading"></i> Tiêu đề
+            </label>
+            <input type="text" id="Title" name="Title" class="form-control" placeholder="Nhập tiêu đề báo cáo..."
+                required />
+        </div>
+
+        <!-- Tóm tắt -->
+        <div class="form-group mb-3">
+            <label for="Summary" class="form-label">
+                <i class="bi bi-file-text"></i> Tóm tắt
+            </label>
+            <textarea id="Summary" name="Summary" class="form-control" rows="3" placeholder="Nhập tóm tắt ngắn gọn..."
+                required></textarea>
+        </div>
+
+        <!-- Nội dung -->
+        <div class="form-group mb-3">
+            <label for="Content" class="form-label">
+                <i class="bi bi-body-text"></i> Nội dung
+            </label>
+            <textarea id="Content" name="Content" class="form-control" rows="6" placeholder="Nhập nội dung chi tiết..."
+                required></textarea>
+        </div>
+
+        <!-- Chủ đề -->
+        <div class="form-group mb-4">
+            <label for="Topic" class="form-label">
+                <i class="bi bi-tag"></i> Chủ đề
+            </label>
+            <input type="text" id="Topic" name="Topic" class="form-control"
+                placeholder="Ví dụ: Khoa học, Công nghệ, Xã hội..." required />
+        </div>
+
+        <!-- Nút gửi -->
+        <div class="d-flex justify-content-between">
+
+            <!-- Nút Gửi Báo Cáo -->
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-send"></i> Gửi Báo Cáo
+            </button>
+        </div>
+    </form>
+</div>

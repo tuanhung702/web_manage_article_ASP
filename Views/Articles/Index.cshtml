@@ -1,0 +1,66 @@
+@model IEnumerable<QLBaiViet.Models.Article>
+
+<h2 class="text-center">Danh sách bài viết đã được duyệt</h2>
+
+<table class="table table-bordered table-hover mt-4">
+    <thead class="table-primary">
+        <tr>
+            <th>STT</th>
+            <th>Tiêu đề</th>
+            <th>Ngày gửi</th>
+            <th>Tác giả</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            int stt = 1;
+            foreach (var article in Model)
+            {
+                <tr>
+                    <td>@stt</td>
+                    <td>@article.Title</td>
+                    <td>@article.SubmissionDate.ToString("yyyy-MM-dd")</td>
+                    <td>@article.User?.FullName</td>
+                    <td>
+                        @if (article.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                        }
+                        else if (article.Status == "Approved")
+                        {
+                            <span class="badge bg-success">Đã duyệt</span>
+                        }
+                        else if (article.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Bị từ chối</span>
+                        }
+                    </td>
+                    <td>
+                        <!-- Nút Xem -->
+                        <a href="/Articles/Details/@article.Id" class="btn btn-info btn-sm">
+                            <i class="bi bi-eye"></i> Xem
+                        </a>
+
+                        <!-- Có thể thêm nút khác tùy nhu cầu -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a href="/Admin/EditApprovedArticle/@article.Id" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                            </a>
+                        }
+                    </td>
+                </tr>
+                stt++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Không có bài viết nào đã được duyệt</td>
+            </tr>
+        }
+    </tbody>
+</table>
